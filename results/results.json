@@ -1,0 +1,141 @@
+{
+ "primary_metric": "roc_auc",
+ "direction": "max",
+ "metric_labels": {
+  "roc_auc": "ROC-AUC (table temporelle)",
+  "average_precision": "Average precision",
+  "expected_calibration_error": "ECE (15 intervalles)",
+  "brier_score": "Score de Brier",
+  "fit_predict_seconds": "Temps total (s)",
+  "roc_auc_iid": "ROC-AUC (table IID)",
+  "expected_calibration_error_iid": "ECE (table IID)"
+ },
+ "dataset": {
+  "name": "TabArena/BeyondArena",
+  "config": "lending_club (temporel, principal) + give_me_some_credit (IID)",
+  "split": "train (découpé dans l'expérience)",
+  "n_examples": 30000
+ },
+ "approaches": [
+  {
+   "name": "XGBoost réglé",
+   "role": "reference",
+   "metrics": {
+    "roc_auc": 0.7010575392238215,
+    "average_precision": 0.4225540876687761,
+    "expected_calibration_error": 0.0156645173160204,
+    "brier_score": 0.16866813524043558,
+    "fit_predict_seconds": 33.792155886000046,
+    "roc_auc_iid": 0.8713226756291982,
+    "expected_calibration_error_iid": 0.004184721703827379
+   },
+   "ci95": {
+    "roc_auc": [
+     0.6944068811757023,
+     0.7074361861704475
+    ],
+    "average_precision": [
+     0.41089758256149067,
+     0.4335783000947987
+    ],
+    "expected_calibration_error": [
+     0.012589365548205873,
+     0.020470369509452333
+    ],
+    "brier_score": [
+     0.1661177948492213,
+     0.1712386480725165
+    ],
+    "roc_auc_iid": [
+     0.8635668998589257,
+     0.8789735302525759
+    ],
+    "expected_calibration_error_iid": [
+     0.003229986410207737,
+     0.007311861424745683
+    ]
+   },
+   "latency_ms": {
+    "p50": 4.43,
+    "p95": 6.44
+   },
+   "notes": "xgboost 3.4.1, hist sur cuda, 12 configurations, arrêt précoce sur validation ; temps = recherche + prédiction. Latence : lot de 100 lignes."
+  },
+  {
+   "name": "TabICL (apprentissage dans le contexte)",
+   "role": "new",
+   "metrics": {
+    "roc_auc": 0.6978095415608521,
+    "average_precision": 0.4214312632711651,
+    "expected_calibration_error": 0.028331790701656923,
+    "brier_score": 0.16974224110169805,
+    "fit_predict_seconds": 104.74284826200005,
+    "roc_auc_iid": 0.8723065438742845,
+    "expected_calibration_error_iid": 0.010232742702203295
+   },
+   "ci95": {
+    "roc_auc": [
+     0.6910845758732169,
+     0.7042423962619715
+    ],
+    "average_precision": [
+     0.40862582936106406,
+     0.43231016319945514
+    ],
+    "expected_calibration_error": [
+     0.024689813724563775,
+     0.033417420797174184
+    ],
+    "brier_score": [
+     0.16716495946285617,
+     0.1724952734733411
+    ],
+    "roc_auc_iid": [
+     0.8641076900756552,
+     0.8795528286426775
+    ],
+    "expected_calibration_error_iid": [
+     0.008285394204827025,
+     0.0129502965431544
+    ]
+   },
+   "latency_ms": {
+    "p50": 41038.44,
+    "p95": 42757.58
+   },
+   "notes": "tabicl 2.2.0, tabicl-classifier-v2-20260212.ckpt (jingang/TabICL@4dcd344ece2c), 4 passes, cuda, contexte 50000 lignes. Verdicts : lending_club : confirmée (écart -0.0032 [-0.0059 ; -0.0006]) | give_me_some_credit : réfutée (écart +0.0010 [-0.0007 ; +0.0024])"
+  }
+ ],
+ "phase": "public",
+ "scale": "full",
+ "seed": 42,
+ "date": "2026-12-03T04:37:20+00:00",
+ "environment": {
+  "python": "3.13.16",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": 2,
+  "ram_gb": 12.7,
+  "device": "cuda",
+  "gpu": {
+   "name": "Tesla T4",
+   "memory_gb": 14.6
+  },
+  "scale": "full",
+  "versions": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.23.0",
+   "datasets": "4.8.5",
+   "sentence-transformers": "5.7.0",
+   "scikit-learn": "1.6.1",
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "openai": "2.54.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}

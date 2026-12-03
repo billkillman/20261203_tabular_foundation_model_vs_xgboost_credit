@@ -1,0 +1,138 @@
+{
+ "primary_metric": "roc_auc",
+ "direction": "max",
+ "metric_labels": {
+  "roc_auc": "ROC-AUC (table temporelle)",
+  "average_precision": "Average precision",
+  "expected_calibration_error": "ECE (15 intervalles)",
+  "brier_score": "Score de Brier",
+  "fit_predict_seconds": "Temps total (s)",
+  "roc_auc_iid": "ROC-AUC (table IID)",
+  "expected_calibration_error_iid": "ECE (table IID)"
+ },
+ "dataset": {
+  "name": "TabArena/BeyondArena",
+  "config": "lending_club (temporel, principal) + give_me_some_credit (IID)",
+  "split": "train (découpé dans l'expérience)",
+  "n_examples": 500
+ },
+ "approaches": [
+  {
+   "name": "XGBoost réglé",
+   "role": "reference",
+   "metrics": {
+    "roc_auc": 0.702809945871342,
+    "average_precision": 0.4381189793534721,
+    "expected_calibration_error": 0.04055359214544295,
+    "brier_score": 0.168954018375932,
+    "fit_predict_seconds": 2.517852982000022,
+    "roc_auc_iid": 0.8639932515735514,
+    "expected_calibration_error_iid": 0.046725505366921424
+   },
+   "ci95": {
+    "roc_auc": [
+     0.651086566091954,
+     0.7478505291005291
+    ],
+    "average_precision": [
+     0.349960736150677,
+     0.5246038735225514
+    ],
+    "expected_calibration_error": [
+     0.02848366883397102,
+     0.0849837423413992
+    ],
+    "brier_score": [
+     0.15103586455833898,
+     0.18991052283774057
+    ],
+    "roc_auc_iid": [
+     0.7884751773049645,
+     0.9226694915254238
+    ],
+    "expected_calibration_error_iid": [
+     0.030282875761389733,
+     0.06724698279798032
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.36,
+    "p95": 0.78
+   },
+   "notes": "xgboost 3.4.1, hist sur cpu, 12 configurations, arrêt précoce sur validation ; temps = recherche + prédiction. Latence : lot de 100 lignes."
+  },
+  {
+   "name": "TabICL (apprentissage dans le contexte)",
+   "role": "new",
+   "metrics": {
+    "roc_auc": 0.7087619417308231,
+    "average_precision": 0.4596428300513096,
+    "expected_calibration_error": 0.04797638522088527,
+    "brier_score": 0.1675004071446055,
+    "fit_predict_seconds": 37.79426600499982,
+    "roc_auc_iid": 0.8654208033223023,
+    "expected_calibration_error_iid": 0.013862762890523298
+   },
+   "ci95": {
+    "roc_auc": [
+     0.657134617091135,
+     0.7555986829193835
+    ],
+    "average_precision": [
+     0.3770048632203335,
+     0.5461069359518317
+    ],
+    "expected_calibration_error": [
+     0.03500470516085625,
+     0.09077955104596913
+    ],
+    "brier_score": [
+     0.14885256170596284,
+     0.1901877009201032
+    ],
+    "roc_auc_iid": [
+     0.7958671414394958,
+     0.9182402180260854
+    ],
+    "expected_calibration_error_iid": [
+     0.013586666958872227,
+     0.041222322552697734
+    ]
+   },
+   "latency_ms": {
+    "p50": 33874.52,
+    "p95": 34325.75
+   },
+   "notes": "tabicl 2.2.0, tabicl-classifier-v2-20260212.ckpt (jingang/TabICL@4dcd344ece2c), 4 passes, cpu, contexte 3000 lignes. Verdicts : lending_club : non concluant (écart +0.0060 [-0.0205 ; +0.0282]) | give_me_some_credit : non concluant (écart +0.0014 [-0.0214 ; +0.0269])"
+  }
+ ],
+ "phase": "public",
+ "scale": "reduced",
+ "seed": 42,
+ "date": "2026-12-03T04:06:59+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.3,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "reduced",
+  "versions": {
+   "torch": "2.15.0+cpu",
+   "transformers": "5.25.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.9.1",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "openai": "3.62.2",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
